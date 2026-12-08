@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebCodecs Video Studio — Browser Video Editor</title>
+<meta name="description" content="Edit video entirely in your browser with the WebCodecs API: trim, change speed, apply filters and export WebM. No upload, no server.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎬 WebCodecs Video Studio</h1>
+  <p class="tagline">Trim, speed up and filter video — 100% in your browser with the WebCodecs API. No upload, no server.</p>
+  <div id="support" class="support"></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Load a video</h2>
+    <div id="drop-zone" class="drop-zone">
+      <p>Drop a video file here, or</p>
+      <label class="btn" for="file-input">Choose a video file</label>
+      <input type="file" id="file-input" accept="video/*" hidden>
+      <p class="or">or</p>
+      <button id="sample-btn" class="btn secondary" type="button">Generate a sample clip (no file needed)</button>
+    </div>
+    <p id="file-info" class="file-info">No video loaded yet.</p>
+    <p id="preview-note" class="note"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. Preview</h2>
+    <div class="preview-row">
+      <div class="preview-box">
+        <h3>Original</h3>
+        <video id="video" controls muted playsinline></video>
+      </div>
+      <div class="preview-box">
+        <h3>Filtered preview</h3>
+        <canvas id="canvas" width="640" height="360"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Edit &amp; export</h2>
+    <div class="controls">
+      <label>Filter
+        <select id="filter-select"></select>
+      </label>
+      <label>Speed
+        <select id="speed-select"></select>
+      </label>
+      <label>Trim start (s)
+        <input type="number" id="trim-start" min="0" step="0.1" value="0">
+      </label>
+      <label>Trim end (s)
+        <input type="number" id="trim-end" min="0" step="0.1" value="0">
+      </label>
+    </div>
+    <p id="trim-label" class="trim-label"></p>
+    <button id="process-btn" class="btn primary" type="button" disabled>Process &amp; Export WebM</button>
+    <div id="progress" class="progress" hidden>
+      <div id="progress-bar" class="progress-bar"></div>
+      <p id="progress-text"></p>
+    </div>
+    <a id="download-link" class="btn download" href="#" hidden>⬇ Download exported video</a>
+    <p id="status" class="status">Load a video or generate a sample clip to start.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Decode:</strong> frames are pulled from the video element by seeking — any format your browser can play.</li>
+      <li><strong>Process:</strong> each frame is drawn to a canvas, filtered pixel-by-pixel in JavaScript, then handed to <code>VideoEncoder</code> (VP9 / VP8).</li>
+      <li><strong>Mux:</strong> encoded chunks are packed into a playable <code>.webm</code> file by a hand-written EBML muxer (see <code>muxer.js</code>) — no libraries.</li>
+      <li>Everything runs locally. Your video never leaves the device.</li>
+    </ul>
+    <p class="note">Export needs WebCodecs (Chrome / Edge 94+). Without it, the live filter preview still works. Frame rate is assumed 30 fps for exports.</p>
+  </section>
+</main>
+
+<footer>
+  <p>WebCodecs Video Studio — MIT License. <a href="https://github.com/shunichi19990314-oss/webcodecs-video-studio">GitHub</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
